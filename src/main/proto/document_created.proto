@@ -1,0 +1,14 @@
+syntax = "proto3";
+package rds.document_created;
+
+option java_package = "com.sahil.rag_doc_search.contracts.document";
+option java_multiple_files = true;
+option java_outer_classname = "DocumentCreatedProto";
+
+message DocumentCreated {
+  string document_id = 1;
+  string user_id=2;
+  string file_name=3;
+  string storage_bucket=4;
+  string storage_object_key=5;
+}

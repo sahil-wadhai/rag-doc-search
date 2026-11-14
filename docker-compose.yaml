@@ -1,0 +1,55 @@
+services:
+  postgres_db:
+    image: postgres:16-alpine
+    container_name: postgres_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: s@123
+      POSTGRES_DB: rdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - postgres_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  adminer_ui:
+    image: adminer:latest
+    container_name: adminer_ui
+    restart: unless-stopped
+    ports:
+      - "9090:8080"
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+    networks:
+      - postgres_network
+
+  minio:
+    image: ghcr.io/coollabsio/minio:latest
+    container_name: minio_server
+    restart: unless-stopped
+    ports:
+      - "9000:9000"       # MinIO API Port (Spring Boot will connect here)
+      - "9001:9001"       # MinIO Web Console Port (For your browser)
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - minio_data:/data
+    networks:
+      - postgres_network
+    command: server /data --console-address ":9001"
+
+volumes:
+  postgres_data:
+  minio_data:
+
+networks:
+  postgres_network:

@@ -1,0 +1,29 @@
+syntax = "proto3";
+package rds.category_service;
+
+option java_multiple_files = true;
+option java_package = "com.sahil.rag_doc_search.contracts.category.grpc";
+option java_outer_classname = "CategoryServiceProto";
+
+service CategoryService{
+  rpc CheckCategoryExists (CategoryExistsRequest) returns (CategoryExistsResponse);
+  rpc CheckCategoryExistsByName (CategoryExistsByNameRequest) returns (CategoryExistsByNameResponse);
+
+}
+
+message CategoryExistsByNameRequest {
+  string name = 1;
+}
+
+message CategoryExistsByNameResponse {
+  bool exists = 1;
+  string Category_id = 2; // Empty string if exists is false
+}
+
+message CategoryExistsRequest {
+  string category_id = 1;
+}
+
+message CategoryExistsResponse {
+  bool exists = 1;
+}
