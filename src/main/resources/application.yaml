@@ -51,6 +51,15 @@ camel:
       request-required-acks: all
       value-serializer: org.apache.kafka.common.serialization.ByteArraySerializer
 
+unstructured:
+  base-url: http://localhost:8800 # Use http://unstructured-api:8800 if Spring Boot runs in Docker
+  connect-timeout-seconds: 10
+  read-timeout-seconds: 300
+
+ollama:
+  base-url: http://localhost:11434 # Use http://ollama:11434 if Spring Boot runs in Docker
+  embedding-model: nomic-embed-text
+
 kafka:
   partitions: 3
   replicas: 3
